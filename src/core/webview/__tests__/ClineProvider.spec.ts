@@ -2726,6 +2726,8 @@ describe("ClineProvider - Router Models", () => {
 				// kilocode_change start
 				geminiApiKey: "gemini-key",
 				googleGeminiBaseUrl: "https://gemini.example.com",
+				ambientApiKey: "ambient-key", // kilocode_change
+				ambientBaseUrl: "https://api.ambient.xyz/v1", // kilocode_change
 				nanoGptApiKey: "nano-gpt-key",
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				inceptionLabsApiKey: "inception-key",
@@ -2768,6 +2770,11 @@ describe("ClineProvider - Router Models", () => {
 			apiKey: "inception-key",
 			baseUrl: "https://api.inceptionlabs.ai/v1/",
 		})
+		expect(getModels).toHaveBeenCalledWith({
+			provider: "ambient",
+			apiKey: "ambient-key",
+			baseUrl: "https://api.ambient.xyz/v1",
+		})
 		// kilocode_change end
 		expect(getModels).toHaveBeenCalledWith({ provider: "requesty", apiKey: "requesty-key" })
 		expect(getModels).toHaveBeenCalledWith({ provider: "glama" }) // kilocode_change
@@ -2796,6 +2803,7 @@ describe("ClineProvider - Router Models", () => {
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "routerModels",
 			routerModels: {
+				ambient: mockModels, // kilocode_change
 				apertis: {}, // kilocode_change
 				deepinfra: mockModels,
 				openrouter: mockModels,
@@ -2871,6 +2879,7 @@ describe("ClineProvider - Router Models", () => {
 			.mockResolvedValueOnce(mockModels) // roo success
 			.mockRejectedValueOnce(new Error("Chutes API error")) // chutes fail
 			.mockResolvedValueOnce(mockModels) // zenmux success
+			.mockResolvedValueOnce(mockModels) // ambient success // kilocode_change
 			.mockRejectedValueOnce(new Error("LiteLLM connection failed")) // litellm fail
 
 		await messageHandler({ type: "requestRouterModels" })
@@ -2879,6 +2888,7 @@ describe("ClineProvider - Router Models", () => {
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "routerModels",
 			routerModels: {
+				ambient: mockModels, // kilocode_change
 				apertis: {}, // kilocode_change
 				deepinfra: mockModels,
 				openrouter: mockModels,
@@ -3037,6 +3047,7 @@ describe("ClineProvider - Router Models", () => {
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "routerModels",
 			routerModels: {
+				ambient: mockModels, // kilocode_change
 				apertis: {}, // kilocode_change
 				deepinfra: mockModels,
 				openrouter: mockModels,

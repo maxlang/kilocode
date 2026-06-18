@@ -1,6 +1,7 @@
 export * from "./anthropic.js"
 export * from "./baseten.js"
 export * from "./corethink.js"
+export * from "./ambient.js" // kilocode_change
 export * from "./bedrock.js"
 export * from "./cerebras.js"
 export * from "./chutes.js"
@@ -48,6 +49,7 @@ export * from "./minimax.js"
 import { anthropicDefaultModelId } from "./anthropic.js"
 import { basetenDefaultModelId } from "./baseten.js"
 import { corethinkDefaultModelId } from "./corethink.js"
+import { ambientDefaultModelId } from "./ambient.js" // kilocode_change
 import { bedrockDefaultModelId } from "./bedrock.js"
 import { cerebrasDefaultModelId } from "./cerebras.js"
 import { chutesDefaultModelId } from "./chutes.js"
@@ -102,6 +104,8 @@ export function getProviderDefaultModelId(
 		// kilocode_change start
 		case "glama":
 			return glamaDefaultModelId
+		case "ambient":
+			return ambientDefaultModelId
 		case "apertis":
 			return apertisDefaultModelId
 		// kilocode_change end

@@ -24,6 +24,7 @@ import {
 	deepSeekDefaultModelId,
 	moonshotDefaultModelId,
 	// kilocode_change start
+	ambientDefaultModelId,
 	apertisDefaultModelId,
 	syntheticDefaultModelId,
 	ovhCloudAiEndpointsDefaultModelId,
@@ -79,6 +80,7 @@ import {
 
 import {
 	Anthropic,
+	Ambient, // kilocode_change
 	Apertis, // kilocode_change
 	Baseten,
 	Corethink,
@@ -242,6 +244,8 @@ const ApiOptions = ({
 		googleGeminiBaseUrl: apiConfiguration?.googleGeminiBaseUrl,
 		chutesApiKey: apiConfiguration?.chutesApiKey,
 		syntheticApiKey: apiConfiguration?.syntheticApiKey,
+		ambientApiKey: apiConfiguration?.ambientApiKey,
+		ambientBaseUrl: apiConfiguration?.ambientBaseUrl,
 		zenmuxBaseUrl: apiConfiguration?.zenmuxBaseUrl,
 		zenmuxApiKey: apiConfiguration?.zenmuxApiKey,
 	})
@@ -475,6 +479,7 @@ const ApiOptions = ({
 				ollama: { field: "ollamaModelId" },
 				lmstudio: { field: "lmStudioModelId" },
 				// kilocode_change start
+				ambient: { field: "ambientModelId", default: ambientDefaultModelId },
 				apertis: { field: "apertisModelId", default: apertisDefaultModelId },
 				kilocode: { field: "kilocodeModel", default: kilocodeDefaultModel },
 				synthetic: { field: "apiModelId", default: syntheticDefaultModelId },
@@ -510,7 +515,16 @@ const ApiOptions = ({
 
 		// kilocode_change start
 		// Providers that don't have documentation pages yet
-		const excludedProviders = ["moonshot", "chutes", "cerebras", "litellm", "zai", "qwen-code", "minimax"]
+		const excludedProviders = [
+			"moonshot",
+			"chutes",
+			"cerebras",
+			"litellm",
+			"zai",
+			"qwen-code",
+			"minimax",
+			"ambient",
+		]
 
 		// Skip documentation link when the provider is excluded because documentation is not available
 		if (excludedProviders.includes(selectedProvider)) {
@@ -709,6 +723,19 @@ const ApiOptions = ({
 					simplifySettings={fromWelcomeView}
 				/>
 			)}
+
+			{/* kilocode_change start */}
+			{selectedProvider === "ambient" && (
+				<Ambient
+					apiConfiguration={apiConfiguration}
+					setApiConfigurationField={setApiConfigurationField}
+					routerModels={routerModels}
+					organizationAllowList={organizationAllowList}
+					modelValidationError={modelValidationError}
+					simplifySettings={fromWelcomeView}
+				/>
+			)}
+			{/* kilocode_change end */}
 
 			{/* kilocode_change start */}
 			{selectedProvider === "apertis" && (

@@ -274,6 +274,8 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 				chutesApiKey: "chutes-key",
 				geminiApiKey: "gemini-key",
 				googleGeminiBaseUrl: "https://gemini.example.com",
+				ambientApiKey: "ambient-key", // kilocode_change
+				ambientBaseUrl: "https://api.ambient.xyz/v1", // kilocode_change
 				nanoGptApiKey: "nano-gpt-key",
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				inceptionLabsApiKey: "inception-key",
@@ -328,6 +330,11 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 			baseUrl: "https://api.inceptionlabs.ai/v1/",
 		})
 		expect(mockGetModels).toHaveBeenCalledWith({
+			provider: "ambient",
+			apiKey: "ambient-key",
+			baseUrl: "https://api.ambient.xyz/v1",
+		})
+		expect(mockGetModels).toHaveBeenCalledWith({
 			provider: "nano-gpt",
 			apiKey: "nano-gpt-key",
 			nanoGptModelList: undefined,
@@ -353,6 +360,7 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 		expect(mockClineProvider.postMessageToWebview).toHaveBeenCalledWith({
 			type: "routerModels",
 			routerModels: {
+				ambient: mockModels, // kilocode_change
 				apertis: {}, // kilocode_change
 				deepinfra: mockModels,
 				openrouter: mockModels,
@@ -461,6 +469,7 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 		expect(mockClineProvider.postMessageToWebview).toHaveBeenCalledWith({
 			type: "routerModels",
 			routerModels: {
+				ambient: mockModels, // kilocode_change
 				apertis: {}, // kilocode_change
 				deepinfra: mockModels,
 				openrouter: mockModels,
@@ -516,6 +525,7 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 			.mockResolvedValueOnce(mockModels) // roo
 			.mockRejectedValueOnce(new Error("Chutes API error")) // chutes
 			.mockResolvedValueOnce(mockModels) // zenmux
+			.mockResolvedValueOnce(mockModels) // ambient // kilocode_change
 			.mockRejectedValueOnce(new Error("LiteLLM connection failed")) // litellm
 
 		await webviewMessageHandler(mockClineProvider, {
@@ -571,6 +581,7 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 		expect(mockClineProvider.postMessageToWebview).toHaveBeenCalledWith({
 			type: "routerModels",
 			routerModels: {
+				ambient: mockModels, // kilocode_change
 				apertis: {}, // kilocode_change
 				deepinfra: mockModels,
 				openrouter: mockModels,
@@ -619,6 +630,7 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 			.mockRejectedValueOnce(new Error("Roo API error")) // roo
 			.mockRejectedValueOnce(new Error("Chutes API error")) // chutes
 			.mockResolvedValueOnce({}) // zenmux
+			.mockRejectedValueOnce(new Error("Ambient API error")) // ambient // kilocode_change
 			.mockRejectedValueOnce(new Error("LiteLLM connection failed")) // litellm
 
 		await webviewMessageHandler(mockClineProvider, {
@@ -744,6 +756,12 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 			success: false,
 			error: "Inception API error",
 			values: { provider: "inception" },
+		})
+		expect(mockClineProvider.postMessageToWebview).toHaveBeenCalledWith({
+			type: "singleRouterModelFetchResponse",
+			success: false,
+			error: "Ambient API error",
+			values: { provider: "ambient" },
 		})
 		// kilocode_change end
 	})

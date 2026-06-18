@@ -51,6 +51,7 @@ export const dynamicProviders = [
 	"huggingface",
 	"litellm",
 	// kilocode_change start
+	"ambient",
 	"apertis",
 	"kilocode",
 	"ovhcloud",
@@ -163,7 +164,7 @@ export const providerNames = [
 	"kilocode",
 	"minimax",
 	"virtual-quota-fallback",
-	// Note: apertis, synthetic, inception are in dynamicProviders, no need to duplicate here
+	// Note: ambient, apertis, synthetic, inception are in dynamicProviders, no need to duplicate here
 	"synthetic",
 	"inception",
 	"zenmux",
@@ -260,6 +261,14 @@ const apertisSchema = baseProviderSettingsSchema.extend({
 	apertisReasoningEffort: z.enum(["low", "medium", "high"]).optional(),
 	apertisReasoningSummary: z.enum(["auto", "concise", "detailed"]).optional(),
 })
+
+// kilocode_change start
+const ambientSchema = baseProviderSettingsSchema.extend({
+	ambientApiKey: z.string().optional(),
+	ambientModelId: z.string().optional(),
+	ambientBaseUrl: z.string().optional(),
+})
+// kilocode_change end
 
 export const openRouterProviderDataCollectionSchema = z.enum(["allow", "deny"])
 export const openRouterProviderSortSchema = z.enum(["price", "throughput", "latency"])
@@ -625,6 +634,7 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion("apiProv
 	fakeAiSchema.merge(z.object({ apiProvider: z.literal("fake-ai") })),
 	xaiSchema.merge(z.object({ apiProvider: z.literal("xai") })),
 	// kilocode_change start
+	ambientSchema.merge(z.object({ apiProvider: z.literal("ambient") })),
 	apertisSchema.merge(z.object({ apiProvider: z.literal("apertis") })),
 	kilocodeSchema.merge(z.object({ apiProvider: z.literal("kilocode") })),
 	virtualQuotaFallbackSchema.merge(z.object({ apiProvider: z.literal("virtual-quota-fallback") })),
@@ -667,6 +677,7 @@ export const providerSettingsSchema = z.object({
 	...lmStudioSchema.shape,
 	...geminiSchema.shape,
 	// kilocode_change start
+	...ambientSchema.shape,
 	...apertisSchema.shape,
 	...kilocodeSchema.shape,
 	...virtualQuotaFallbackSchema.shape,
@@ -744,6 +755,7 @@ export const modelIdKeys = [
 	"ovhCloudAiEndpointsModelId", // kilocode_change
 	"inceptionLabsModelId", // kilocode_change
 	"sapAiCoreModelId", // kilocode_change
+	"ambientModelId", // kilocode_change
 	"apertisModelId", // kilocode_change
 ] as const satisfies readonly (keyof ProviderSettings)[]
 
@@ -792,6 +804,7 @@ export const modelIdKeysByProvider: Record<TypicalProvider, ModelIdKey> = {
 	ovhcloud: "ovhCloudAiEndpointsModelId",
 	inception: "inceptionLabsModelId",
 	"sap-ai-core": "sapAiCoreModelId",
+	ambient: "ambientModelId",
 	apertis: "apertisModelId",
 	zenmux: "zenmuxModelId", // kilocode_change
 	// kilocode_change end
@@ -968,6 +981,7 @@ export const MODELS_BY_PROVIDER: Record<
 	inception: { id: "inception", label: "Inception", models: [] },
 	kilocode: { id: "kilocode", label: "Kilocode", models: [] },
 	"virtual-quota-fallback": { id: "virtual-quota-fallback", label: "Virtual Quota Fallback", models: [] },
+	ambient: { id: "ambient", label: "Ambient", models: [] },
 	apertis: { id: "apertis", label: "Apertis", models: [] },
 	zenmux: { id: "zenmux", label: "ZenMux", models: [] }, // kilocode_change
 	// kilocode_change end

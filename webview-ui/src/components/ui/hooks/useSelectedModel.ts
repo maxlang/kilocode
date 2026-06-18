@@ -14,6 +14,8 @@ import {
 	geminiModels,
 	geminiDefaultModelId,
 	// kilocode_change start
+	ambientDefaultModelId,
+	ambientDefaultModelInfo,
 	syntheticDefaultModelId,
 	ovhCloudAiEndpointsDefaultModelId,
 	inceptionDefaultModelId,
@@ -101,6 +103,8 @@ export const useSelectedModel = (apiConfiguration?: ProviderSettings) => {
 			geminiApiKey: apiConfiguration?.geminiApiKey,
 			googleGeminiBaseUrl: apiConfiguration?.googleGeminiBaseUrl,
 			syntheticApiKey: apiConfiguration?.syntheticApiKey,
+			ambientApiKey: apiConfiguration?.ambientApiKey,
+			ambientBaseUrl: apiConfiguration?.ambientBaseUrl,
 			zenmuxBaseUrl: apiConfiguration?.zenmuxBaseUrl,
 			zenmuxApiKey: apiConfiguration?.zenmuxApiKey,
 		},
@@ -506,6 +510,11 @@ function getSelectedModel({
 			return { id, info }
 		}
 		// kilocode_change start
+		case "ambient": {
+			const id = getValidatedModelId(apiConfiguration.ambientModelId, routerModels.ambient, ambientDefaultModelId)
+			const info = routerModels.ambient?.[id] ?? ambientDefaultModelInfo
+			return { id, info }
+		}
 		case "synthetic": {
 			const id = apiConfiguration.apiModelId ?? syntheticDefaultModelId
 			const info = routerModels.synthetic[id]

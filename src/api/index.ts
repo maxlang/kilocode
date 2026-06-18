@@ -38,6 +38,7 @@ import {
 	SyntheticHandler,
 	OVHcloudAIEndpointsHandler,
 	SapAiCoreHandler,
+	AmbientHandler,
 	ApertisHandler,
 	// kilocode_change end
 	ClaudeCodeHandler,
@@ -265,6 +266,8 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new OVHcloudAIEndpointsHandler(options)
 		case "sap-ai-core":
 			return new SapAiCoreHandler(options)
+		case "ambient":
+			return new AmbientHandler(options)
 		case "apertis":
 			return new ApertisHandler(options)
 		// kilocode_change end

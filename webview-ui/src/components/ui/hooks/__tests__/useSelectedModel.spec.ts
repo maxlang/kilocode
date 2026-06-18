@@ -71,6 +71,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -151,6 +152,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -235,6 +237,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -306,6 +309,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -366,6 +370,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -448,6 +453,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -580,6 +586,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -634,6 +641,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -719,6 +727,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -808,6 +817,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -862,6 +872,7 @@ describe("useSelectedModel", () => {
 							supportsNativeTools: true,
 						},
 					},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -919,6 +930,7 @@ describe("useSelectedModel", () => {
 					litellm: {
 						"custom-model": customModelInfo,
 					},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},
@@ -972,6 +984,7 @@ describe("useSelectedModel", () => {
 					"vercel-ai-gateway": {},
 					huggingface: {},
 					litellm: {},
+					ambient: {}, // kilocode_change
 					apertis: {},
 					kilocode: {},
 					ovhcloud: {},

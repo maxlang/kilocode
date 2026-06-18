@@ -907,6 +907,7 @@ export const webviewMessageHandler = async (
 						inception: {},
 						kilocode: {},
 						gemini: {},
+						ambient: {},
 						apertis: {},
 						// kilocode_change end
 						openrouter: {},
@@ -1033,6 +1034,14 @@ export const webviewMessageHandler = async (
 						provider: "zenmux",
 						apiKey: apiConfiguration.zenmuxApiKey,
 						baseUrl: apiConfiguration.zenmuxBaseUrl ?? "https://zenmux.ai/api/v1",
+					},
+				},
+				{
+					key: "ambient",
+					options: {
+						provider: "ambient",
+						apiKey: apiConfiguration.ambientApiKey,
+						baseUrl: apiConfiguration.ambientBaseUrl,
 					},
 				},
 			]

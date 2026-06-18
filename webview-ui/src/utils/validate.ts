@@ -43,6 +43,11 @@ function validateModelsAndKeysProvided(apiConfiguration: ProviderSettings): stri
 			}
 			break
 		// kilocode_change start
+		case "ambient":
+			if (!apiConfiguration.ambientApiKey) {
+				return i18next.t("settings:validation.apiKey")
+			}
+			break
 		case "glama":
 			if (!apiConfiguration.glamaApiKey) {
 				return i18next.t("settings:validation.apiKey")

@@ -87,6 +87,8 @@ export class ProfileValidator {
 			case "openrouter":
 				return profile.openRouterModelId
 			// kilocode_change start
+			case "ambient":
+				return profile.ambientModelId
 			case "glama":
 				return profile.glamaModelId
 			// kilocode_change end

@@ -1,4 +1,5 @@
 export { Anthropic } from "./Anthropic"
+export { Ambient } from "./Ambient" // kilocode_change
 export { Apertis } from "./Apertis" // kilocode_change
 export { Bedrock } from "./Bedrock"
 export { Cerebras } from "./Cerebras"

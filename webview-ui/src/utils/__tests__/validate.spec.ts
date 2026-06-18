@@ -79,6 +79,7 @@ describe("Model Validation Functions", () => {
 		"vercel-ai-gateway": {},
 		huggingface: {},
 		// kilocode_change start
+		ambient: {},
 		apertis: {},
 		ovhcloud: {},
 		gemini: {},
