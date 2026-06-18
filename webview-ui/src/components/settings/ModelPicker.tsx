@@ -40,6 +40,7 @@ type ModelIdKey = keyof Pick<
 	| "apiModelId"
 	| "kilocodeModel"
 	| "nanoGptModelId"
+	| "ambientModelId"
 	| "ovhCloudAiEndpointsModelId"
 	| "inceptionLabsModelId"
 	// kilocode_change end

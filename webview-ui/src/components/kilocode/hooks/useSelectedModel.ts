@@ -18,6 +18,7 @@ export const getModelIdKey = ({
 	| "vsCodeLmModelSelector"
 	| "ovhCloudAiEndpointsModelId" // kilocode_change
 	| "nanoGptModelId" // kilocode_change
+	| "ambientModelId" // kilocode_change
 	| "apiModelId"
 	| "zenmuxModelId"
 > => {
@@ -58,6 +59,9 @@ export const getModelIdKey = ({
 		}
 		case "nano-gpt": {
 			return "nanoGptModelId"
+		}
+		case "ambient": {
+			return "ambientModelId"
 		}
 		case "zenmux": {
 			return "zenmuxModelId"

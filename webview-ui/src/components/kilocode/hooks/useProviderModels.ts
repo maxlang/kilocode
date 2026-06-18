@@ -53,6 +53,7 @@ import {
 	cerebrasModels,
 	cerebrasDefaultModelId,
 	nanoGptDefaultModelId, //kilocode_change
+	ambientDefaultModelId, // kilocode_change
 	apertisDefaultModelId, // kilocode_change
 	ovhCloudAiEndpointsDefaultModelId,
 	inceptionDefaultModelId,
@@ -104,6 +105,12 @@ export const getModelsByProvider = ({
 			}
 		}
 		// kilocode_change start
+		case "ambient": {
+			return {
+				models: routerModels.ambient,
+				defaultModel: ambientDefaultModelId,
+			}
+		}
 		case "apertis": {
 			return {
 				models: routerModels.apertis,
@@ -371,7 +378,7 @@ export const getOptionsForProvider = (provider: ProviderName, apiConfiguration?:
 				isChina:
 					apiConfiguration?.zaiApiLine === "china_coding" || apiConfiguration?.zaiApiLine === "china_api",
 			}
-			// kilocode_change end
+		// kilocode_change end
 		default:
 			return {}
 	}
@@ -394,6 +401,8 @@ export const useProviderModels = (apiConfiguration?: ProviderSettings) => {
 		nanoGptModelList: apiConfiguration?.nanoGptModelList,
 		//kilocode_change end
 		syntheticApiKey: apiConfiguration?.syntheticApiKey, // kilocode_change
+		ambientApiKey: apiConfiguration?.ambientApiKey, // kilocode_change
+		ambientBaseUrl: apiConfiguration?.ambientBaseUrl, // kilocode_change
 	})
 
 	const options = getOptionsForProvider(provider, apiConfiguration)

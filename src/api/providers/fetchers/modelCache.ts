@@ -33,6 +33,7 @@ import { getGeminiModels } from "./gemini"
 import { getInceptionModels } from "./inception"
 import { getSyntheticModels } from "./synthetic"
 import { getSapAiCoreModels } from "./sap-ai-core"
+import { getAmbientModels } from "./ambient"
 import { getApertisModels } from "./apertis"
 // kilocode_change end
 
@@ -165,6 +166,12 @@ async function fetchModelsFromProvider(options: GetModelsOptions): Promise<Model
 			break
 		case "apertis":
 			models = await getApertisModels({
+				apiKey: options.apiKey,
+				baseUrl: options.baseUrl,
+			})
+			break
+		case "ambient":
+			models = await getAmbientModels({
 				apiKey: options.apiKey,
 				baseUrl: options.baseUrl,
 			})
@@ -347,6 +354,7 @@ export async function initializeModelCacheRefresh(): Promise<void> {
 			{ provider: "io-intelligence", options: { provider: "io-intelligence" } }, // kilocode_change: Add io-intelligence to background refresh
 			{ provider: "ovhcloud", options: { provider: "ovhcloud" } }, // kilocode_change: Add ovhcloud to background refresh
 			{ provider: "litellm", options: { provider: "litellm" } }, // kilocode_change: Add litellm to background refresh
+			{ provider: "ambient", options: { provider: "ambient" } }, // kilocode_change: Add ambient to background refresh
 			{ provider: "apertis", options: { provider: "apertis" } }, // kilocode_change: Add apertis to background refresh
 		]
 

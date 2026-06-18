@@ -192,6 +192,7 @@ const dynamicProviderExtras = {
 	requesty: {} as { apiKey?: string; baseUrl?: string },
 	unbound: {} as { apiKey?: string },
 	// kilocode_change start
+	ambient: {} as { apiKey?: string; baseUrl?: string },
 	glama: {} as {}, // eslint-disable-line @typescript-eslint/no-empty-object-type
 	// kilocode_change end
 	"nano-gpt": {} as { nanoGptModelList?: "all" | "personalized" | "subscription" }, // kilocode_change
